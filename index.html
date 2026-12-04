@@ -1,0 +1,3700 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<link rel="manifest" href="manifest.json">
+
+<meta name="theme-color" content="#1e293b">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+<meta name="apple-mobile-web-app-title" content="Production Bougies">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>V5.9</title>
+
+	<style>
+
+	:root{
+
+		--primary:#1e293b;
+		--primary-light:#334155;
+
+		--bg:#f3f4f6;
+
+		--success:#16a34a;
+
+		--border:#d1d5db;
+
+		--white:#ffffff;
+
+	}
+
+	body{
+
+		font-family:Arial,sans-serif;
+
+		margin:0;
+
+		background:var(--bg);
+
+		color:#111827;
+
+	}
+
+	header{
+
+		background:var(--primary);
+
+		color:white;
+
+		padding:15px;
+
+		text-align:center;
+
+		box-shadow:0 2px 4px rgba(0,0,0,.15);
+
+	}
+
+	header h1{
+
+		margin:0;
+
+		font-size:24px;
+
+	}
+
+	nav{
+
+		display:flex;
+
+		gap:10px;
+
+		padding:10px;
+
+		background:#e5e7eb;
+
+		flex-wrap:wrap;
+
+	}
+
+	nav button{
+
+		padding:10px 15px;
+
+		border:none;
+
+		background:white;
+
+		border-radius:8px;
+
+		cursor:pointer;
+
+	}
+
+	nav button:hover{
+
+		background:#dbeafe;
+
+	}
+	
+	.active{
+
+		background:#2563eb !important;
+
+		color:white !important;
+
+	}
+
+	section{
+
+		display:none;
+
+		padding:12px;
+
+	}
+
+	.on{
+
+		display:block;
+
+	}
+
+	.card{
+
+		background:white;
+
+		border-radius:10px;
+
+		padding:15px;
+
+		margin-bottom:15px;
+
+		box-shadow:0 2px 4px rgba(0,0,0,0.15);
+
+	}
+	
+	.grid-3{
+
+		display:grid;
+
+		grid-template-columns:1fr 1fr 1fr;
+
+		gap:15px;
+
+	}
+
+	.grid-2{
+
+		display:grid;
+
+		grid-template-columns:1fr 1fr;
+
+		gap:15px;
+
+	}
+
+	@media(max-width:900px){
+
+		.grid-2,
+		.grid-3{
+
+			grid-template-columns:1fr;
+
+		}
+
+	}
+
+	.result-box{
+
+		background:#f8fafc;
+
+		border:1px solid #cbd5e1;
+
+		border-radius:10px;
+
+		padding:15px;
+
+		margin-bottom:10px;
+
+	}
+
+	.result-title{
+
+		color:#64748b;
+
+		font-size:14px;
+
+	}
+
+	.result-value{
+
+		font-size:28px;
+
+		font-weight:bold;
+
+	}
+
+	h3{
+
+		margin-top:0;
+
+		color:var(--primary);
+
+		border-bottom:2px solid #e5e7eb;
+
+		padding-bottom:6px;
+
+	}
+
+	table{
+
+		width:100%;
+
+		border-collapse:collapse;
+
+		background:white;
+
+	}
+
+	th{
+
+		background:#e5e7eb;
+
+	}
+
+	td,
+	th{
+
+		border:1px solid var(--border);
+
+		padding:8px;
+
+		text-align:left;
+
+	}
+
+	input,
+	select{
+
+		width:100%;
+
+		box-sizing:border-box;
+
+		padding:8px;
+
+		margin:4px 0;
+
+		border:1px solid var(--border);
+
+		border-radius:6px;
+
+	}
+
+	button{
+
+		cursor:pointer;
+
+	}
+	
+	.action-btn{
+
+		padding:8px 12px;
+
+		border:none;
+
+		border-radius:8px;
+
+		background:#2563eb;
+
+		color:white;
+		
+		margin:2px;
+
+	}
+	
+	.action-btn:hover{
+
+		background:#1d4ed8;
+
+	}
+	
+	.small-btn{
+
+		padding:4px 8px;
+
+		border:none;
+
+		border-radius:6px;
+
+		background:#64748b;
+
+		color:white;
+
+		font-size:12px;
+
+	}
+
+	.primary-btn{
+
+		background:#16a34a;
+
+		color:white;
+
+		font-weight:bold;
+
+		padding:10px 16px;
+
+		border:none;
+
+		border-radius:8px;
+
+	}
+	
+	.primary-btn:hover{
+
+		background:#15803d;
+
+	}
+
+	button:hover{
+
+		opacity:.9;
+
+	}
+
+	#result{
+
+		background:#f8fafc;
+
+		border:1px solid #cbd5e1;
+
+		border-radius:10px;
+
+		padding:12px;
+
+		margin-top:10px;
+
+	}
+
+	@media (max-width:900px){
+
+		body{
+
+			font-size:16px;
+
+		}
+
+		button{
+
+			min-height:42px;
+
+		}
+
+		input,
+		select{
+
+			min-height:40px;
+
+		}
+
+	}
+
+	</style>
+
+</head>
+
+<body>
+
+	<header>
+
+		<h1>
+			Production Bougies Atelier
+		</h1>
+
+	</header>
+
+    <nav>
+		<button class='tab active' data='lot'>🏭 Production</button>
+		<button class='tab' data='candles'>🕯️ Bougies</button>
+        <button class='tab' data='waxes'>🧴 Cires</button>
+        <button class='tab' data='perfumes'>🌸 Parfums</button>
+        <button class='tab' data='dyes'>🎨 Colorants</button>
+		<button class='tab' data='wicks'>🧵 Mèches</button>
+		<button class='tab' data='stocks'>📦 Stocks</button>
+		<button class='tab' data='movements'>🔄 Mouvements</button>
+		<button class='tab' data='lots'>📚 Lots</button>
+		<button class='tab' data='tools'>⚙️ Outils</button>
+        </nav>
+    <section id='candles'>
+        <div class='card'><input id='search' placeholder='Recherche bougie'><input id='name' placeholder='Nom'><select
+                id='type'>
+                <option>Bougie coulée</option>
+                <option>Bougie moulée</option>
+                <option>Fondant</option>
+            </select><input id='vol' type='number' placeholder='Volume ml'><input id='coef' type='number' step='0.01'
+                value='0.9'>
+            <div id='pw'>Poids 0 g</div>
+			<label>Type de mèche</label>
+			<select id='wick'></select>
+			<label>Nombre de mèches</label>
+			<input id='wickq'
+				   type='number'
+				   value='1'>
+
+			<label>Longueur de mèche (cm)</label>
+			<input id='wickLength'
+				   type='number'
+				   value='0'>
+
+			<hr>
+
+			<label>Type de mèche 2</label>
+			<select id='wick2'></select>
+
+			<label>Nombre de mèches 2</label>
+			<input id='wick2q'
+				   type='number'
+				   value='0'>
+
+			<label>Longueur de mèche 2 (cm)</label>
+			<input id='wick2Length'
+				   type='number'
+				   value='0'>
+			
+			<button
+				class='action-btn'
+				onclick='saveC()'>
+			Enregistrer</button>
+			
+			<button
+				class='action-btn'
+				onclick='cancelC()'>
+			Annuler</button>
+				
+			<button
+				class='action-btn'
+				onclick="expData('candles')">
+			Exporter</button>
+			
+			<input
+                type='file' onchange="impData(event,'candles',renderCandles)">
+        </div>
+        <div class='card'>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>Type</th>
+                        <th>Vol</th>
+                        <th>Coef</th>
+                        <th>Poids</th>
+                        <th>Mèche</th>
+                        <th>Nb</th>
+						<th>Long.</th>
+						<th>Act</th>
+                    </tr>
+                </thead>
+                <tbody id='ctab'></tbody>
+            </table>
+        </div>
+    </section>
+    <section id='waxes'></section>
+    <section id='perfumes'></section>
+    <section id='dyes'></section>
+	<section id='wicks'></section>
+	<section id='stocks'></section>
+	<section id='movements'></section>
+	<section id='lots'></section>
+	<section id='tools'></section>
+	<section id='lot' class='on'>
+	
+        <div class='card'><label>Type fabrication</label><select id='ptype'>
+                <option>Bougie coulée</option>
+                <option>Bougie moulée</option>
+                <option>Fondant</option>
+            </select><label>Parfum (optionnel)</label><select id='perf'></select><label>% parfum</label><input
+                id='perfPct' type='number' value='7'><label>Cire principale *</label><select
+                id='wax1'></select><label>Cire secondaire</label><select id='wax2'></select><label>% cire
+                secondaire</label><input id='wax2Pct' type='number' value='0'><label>Colorant</label><select
+                id='dye'></select><label>% colorant</label><input id='dyePct' type='number' value='0.2'></div>
+        <div class='card'>
+            <table>
+                <tbody id='lines'></tbody>
+            </table>
+			
+			<button
+				class="action-btn"
+				onclick="addLine()">
+				Ajouter ligne
+			</button>
+			
+			<button
+				class="action-btn"
+				onclick="clearLot()">
+				Vider
+			</button>
+			
+			<button
+				class="action-btn"
+				onclick="calcLot()">
+				Calculer
+			</button>
+			
+			<button
+				class='primary-btn'
+				onclick='validateLot()'>
+				Valider fabrication
+			</button>
+			
+        </div>
+        <div class='card'>
+            <div id='result'></div>
+        </div>
+    </section>
+    <script>
+	
+const $ = i => document.getElementById(i);
+
+let stockFilter = 'ALL';
+
+let stockSearch = '';
+
+let stockTypeFilter = 'ALL';
+
+let lotSearch = '';
+
+let lotTypeFilter = 'ALL';
+
+let currentLotNumber = '';
+
+let movementSearch = '';
+
+let movementTypeFilter = 'ALL';
+
+let openedLot = -1;
+
+let edit = -1;
+
+function gs(k) {
+	return JSON.parse(
+		localStorage.getItem('v59_' + k) || '[]'
+	)
+} 
+
+function ss(k, v) {
+	localStorage.setItem(
+		'v59_' + k, 
+		JSON.stringify(v)
+	)
+} 
+
+function getStock() {
+
+	return JSON.parse(
+		localStorage.getItem('v7_stock') || '[]'
+	);
+
+}
+
+function saveStock(data) {
+
+	localStorage.setItem(
+		'v7_stock',
+		JSON.stringify(data)
+	);
+
+}
+
+function getMovements() {
+
+	return JSON.parse(
+		localStorage.getItem('v7_movements')
+		|| '[]'
+	);
+
+}
+
+function saveMovements(data) {
+
+	localStorage.setItem(
+		'v7_movements',
+		JSON.stringify(data)
+	);
+
+}
+
+function getLots() {
+
+	return JSON.parse(
+		localStorage.getItem('v7_lots')
+		|| '[]'
+	);
+
+}
+
+function saveLots(data) {
+
+	localStorage.setItem(
+		'v7_lots',
+		JSON.stringify(data)
+	);
+
+}
+	
+function generateLotNumber() {
+
+    let prefix = 'C';
+
+    if (
+        $('ptype').value ===
+        'Bougie moulée'
+    ) {
+
+        prefix = 'M';
+
+    }
+
+    if (
+        $('ptype').value ===
+        'Fondant'
+    ) {
+
+        prefix = 'F';
+
+    }
+
+    let today = new Date();
+
+    let datePart =
+        today.getFullYear().toString()
+        +
+        String(
+            today.getMonth() + 1
+        ).padStart(2,'0')
+        +
+        String(
+            today.getDate()
+        ).padStart(2,'0');
+
+	let lots =
+		[...getLots()].reverse();
+
+    let count =
+        lots.filter(
+            l => l.number.startsWith(
+                prefix + '-' + datePart
+            )
+        ).length + 1;
+
+    return (
+        prefix +
+        '-' +
+        datePart +
+        '-' +
+        String(count)
+        .padStart(3,'0')
+    );
+
+}
+
+window.validateLot = () => {
+
+    let lotNumber =
+        generateLotNumber();
+
+    let lots =
+        getLots();
+
+	let items = [];
+
+	document.querySelectorAll('#lines tr')
+		.forEach(tr => {
+
+        let ref =
+            tr.querySelector('.rsel').value;
+
+        let qty =
+            Number(
+                tr.querySelector('.qty').value
+                || 0
+            );
+
+        if (ref) {
+
+            items.push({
+                reference: ref,
+                quantity: qty
+            });
+
+        }
+
+    });
+
+	let refs = gs('candles');
+
+	let tot = 0;
+
+	document.querySelectorAll('#lines tr')
+		.forEach(tr => {
+
+			let refName =
+				tr.querySelector('.rsel').value;
+
+			let ref =
+				refs.find(
+					x => x.name === refName
+				);
+
+			if (ref) {
+
+				let qty =
+					Number(
+						tr.querySelector('.qty').value || 0
+					);
+
+				tot +=
+					ref.weight * qty;
+
+			}
+
+		});
+
+	let perfume =
+		$('perf').value
+			? tot * (
+				Number($('perfPct').value || 0)
+				/ 100
+			)
+			: 0;
+
+	let wax =
+		tot - perfume;
+
+	let color =
+		$('dye').value !== 'Aucun'
+			? tot * (
+				Number($('dyePct').value || 0)
+				/ 100
+			)
+			: 0;
+
+	let p2 =
+		$('wax2').value
+			? Number($('wax2Pct').value || 0)
+			: 0;
+
+	let p1 =
+		100 - p2;
+
+	let wicks = {};
+		
+	document.querySelectorAll('#lines tr')
+		.forEach(tr => {
+
+			let refName =
+				tr.querySelector('.rsel').value;
+
+			let ref =
+				refs.find(
+					x => x.name === refName
+				);
+
+			if (!ref) return;
+
+			let qty =
+				Number(
+					tr.querySelector('.qty').value || 0
+				);
+
+			if (ref.wick) {
+
+				let wickDef =
+					gs('wicks').find(
+						w => w.name === ref.wick
+					);
+
+				if (
+					wickDef &&
+					wickDef.mode === 'Centimètre'
+				) {
+
+					wicks[ref.wick] =
+						(wicks[ref.wick] || 0)
+						+ ((ref.wickLength || 0) * qty);
+
+				}
+				else {
+
+					wicks[ref.wick] =
+						(wicks[ref.wick] || 0)
+						+ ((ref.wickQty || 0) * qty);
+
+				}
+			}
+			
+			if (ref.wick2) {
+
+				let wickDef =
+					gs('wicks').find(
+						w => w.name === ref.wick2
+					);
+
+				if (
+					wickDef &&
+					wickDef.mode === 'Centimètre'
+				) {
+
+					wicks[ref.wick2] =
+						(wicks[ref.wick2] || 0)
+						+ (
+							(ref.wick2Length || 0)
+							* qty
+						);
+
+				}
+				else {
+
+					wicks[ref.wick2] =
+						(wicks[ref.wick2] || 0)
+						+ (
+							(ref.wick2Qty || 0)
+							* qty
+						);
+
+				}
+
+			}
+
+		});
+
+	let production = {
+
+		totalMix:
+			Math.round(tot),
+
+		totalWax:
+			Math.round(wax),
+
+		wax1Qty:
+			Math.round(
+				wax * p1 / 100
+			),
+
+		wax2Qty:
+			Math.round(
+				wax * p2 / 100
+			),
+
+		perfumeQty:
+			Number(
+				perfume.toFixed(1)
+			),
+
+		colorantQty:
+			Number(
+				color.toFixed(1)
+			),
+
+		wicks:
+			wicks
+
+	};
+	
+	lots.push({
+
+		number:
+			lotNumber,
+
+		date:
+			new Date()
+			.toLocaleString('fr-FR'),
+
+		type:
+			$('ptype').value,
+			
+		status: 'Validé',
+			
+		comment: '',
+
+		recipe: {
+
+			perfume:
+				$('perf').value,
+
+			perfumePct:
+				Number(
+					$('perfPct').value
+				),
+
+			wax1:
+				$('wax1').value,
+
+			wax2:
+				$('wax2').value,
+
+			wax2Pct:
+				Number(
+					$('wax2Pct').value
+				),
+
+			dye:
+				$('dye').value,
+
+			dyePct:
+				Number(
+					$('dyePct').value
+				)
+
+		},
+
+		items:
+			items,
+
+		production: production
+
+		});
+
+    saveLots(
+        lots
+    );
+	
+	currentLotNumber =
+		lotNumber;
+	
+	consumeStock(
+		'Cire',
+		$('wax1').value,
+		production.wax1Qty / 1000
+	);
+	
+	if (
+		production.wax2Qty > 0
+	) {
+
+		consumeStock(
+			'Cire',
+			$('wax2').value,
+			production.wax2Qty / 1000
+		);
+
+	}
+	
+	if (
+		production.perfumeQty > 0
+	) {
+
+		consumeStock(
+			'Parfum',
+			$('perf').value,
+			production.perfumeQty
+		);
+
+	}
+	
+	if (
+		production.colorantQty > 0
+	) {
+
+		consumeStock(
+			'Colorant',
+			$('dye').value,
+			production.colorantQty
+		);
+
+	}
+
+	Object.entries(
+		production.wicks || {}
+	).forEach(([name, qty]) => {
+
+		consumeStock(
+			'Mèche',
+			name,
+			qty
+		);
+
+	});
+
+	refreshAll();
+
+	alert(
+		'Lot créé : ' +
+		lotNumber
+	);
+
+};
+
+window.cancelLot = i => {
+
+    let displayLots =
+        [...getLots()].reverse();
+
+    let lot =
+        displayLots[i];
+
+    let lots =
+        getLots();
+
+    let realIndex =
+        lots.findIndex(
+            x => x.number === lot.number
+        );
+
+    if (realIndex < 0)
+        return;
+
+    lot =
+        lots[realIndex];
+
+    if (
+        lot.status === 'Annulé'
+    ) {
+
+        alert(
+            'Lot déjà annulé'
+        );
+
+        return;
+
+    }
+
+    consumeStock(
+        'Cire',
+        lot.recipe.wax1,
+        -(
+            lot.production.wax1Qty
+            / 1000
+        ),
+		'Annulation fabrication'
+    );
+
+    if (
+        lot.production.wax2Qty > 0
+    ) {
+
+        consumeStock(
+            'Cire',
+            lot.recipe.wax2,
+            -(
+                lot.production.wax2Qty
+                / 1000
+            ),
+			'Annulation fabrication'
+        );
+
+    }
+
+    if (
+        lot.production.perfumeQty > 0
+    ) {
+
+        consumeStock(
+            'Parfum',
+            lot.recipe.perfume,
+            -lot.production.perfumeQty,
+			'Annulation fabrication'
+        );
+
+    }
+
+    if (
+        lot.production.colorantQty > 0
+    ) {
+
+        consumeStock(
+            'Colorant',
+            lot.recipe.dye,
+            -lot.production.colorantQty,
+			'Annulation fabrication'
+        );
+
+    }
+
+    Object.entries(
+        lot.production.wicks || {}
+    ).forEach(
+        ([name, qty]) => {
+
+            consumeStock(
+                'Mèche',
+                name,
+                -qty,
+				'Annulation fabrication'
+            );
+
+        }
+    );
+
+    lot.status =
+        'Annulé';
+
+    saveLots(
+        lots
+    );
+
+    refreshAll();
+
+};
+
+window.applyMovementFilter = () => {
+
+    movementSearch =
+        document.getElementById(
+            'movementSearchInput'
+        ).value;
+
+    movementTypeFilter =
+        document.getElementById(
+            'movementTypeFilter'
+        ).value;
+
+    renderMovements();
+
+};
+
+window.clearMovementFilter = () => {
+
+    movementSearch = '';
+
+    movementTypeFilter =
+        'ALL';
+
+    renderMovements();
+
+};
+
+window.applyStockFilter = () => {
+
+    stockSearch =
+        document.getElementById(
+            'stockSearchInput'
+        ).value;
+
+    stockTypeFilter =
+        document.getElementById(
+            'stockTypeFilter'
+        ).value;
+
+    renderStocks();
+
+};
+
+window.clearStockFilter = () => {
+
+    stockSearch = '';
+
+    stockTypeFilter = 'ALL';
+
+    stockFilter = 'ALL';
+
+    renderStocks();
+
+};
+
+function addMovement(
+	type,
+	product,
+	quantity,
+	unit,
+	comment = ''
+) {
+
+	let movements =
+		getMovements();
+
+	movements.unshift({
+
+		date:
+			new Date()
+			.toLocaleString('fr-FR'),
+
+		type:
+			type,
+
+		product:
+			product,
+
+		quantity:
+			quantity,
+
+		unit:
+			unit,
+			
+		comment:
+			comment,
+
+	});
+
+	saveMovements(
+		movements
+	);
+
+}
+
+function createStockItem(
+	type,
+	product,
+	unit
+) {
+
+	let stock = getStock();
+
+	let exists = stock.find(
+		x =>
+			x.type === type &&
+			x.product === product
+	);
+
+	if (exists) return;
+
+	stock.push({
+		type: type,
+		product: product,
+		stock: 0,
+		unit: unit,
+		mini: 0
+	});
+
+	saveStock(stock);
+
+}
+
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => {document.querySelectorAll('.tab').forEach(x => x.classList.remove('active')); b.classList.add('active'); document.querySelectorAll('section').forEach(x => x.classList.remove('on')); $(b.getAttribute('data')).classList.add('on')}); function expData(k) {let a = document.createElement('a'); a.href = 'data:application/json,' + encodeURIComponent(JSON.stringify(gs(k), null, 2)); a.download = k + '.json'; a.click()} function impData(e, k, cb) {let f = e.target.files[0]; if (!f) return; let r = new FileReader(); r.onload = x => {ss(k, JSON.parse(x.target.result)); cb(); refreshLists();}; r.readAsText(f)} function p() {$('pw').innerText = 'Poids ' + Math.round((+$('vol').value || 0) * (+$('coef').value || .9)) + ' g';} $('vol').oninput = p; $('coef').oninput = p; function cancelC() {edit = -1; $('name').value = ''; $('vol').value = ''} function saveC() {let d = gs('candles'); let n = $('name').value.trim(); if (!n) return; let dup = d.findIndex((x, i) => x.name.toLowerCase() == n.toLowerCase() && i !== edit); if (dup >= 0) {alert('Nom déjà existant'); return;} 
+
+let o = {
+    name: n,
+    type: $('type').value,
+    volume: +$('vol').value || 0,
+    coef: +$('coef').value || 0.9,
+    weight: Math.round(
+        (+$('vol').value || 0) *
+        (+$('coef').value || 0.9)
+    ),
+
+    wick: $('wick').value,
+    wickQty: +$('wickq').value || 0,
+    wickLength: +$('wickLength').value || 0,
+
+    wick2: $('wick2').value,
+    wick2Qty: +$('wick2q').value || 0,
+    wick2Length: +$('wick2Length').value || 0
+};
+
+if (edit < 0) d.push(o); else d[edit] = o; ss('candles', d); cancelC(); renderCandles(); refreshLists()} 
+
+function renderCandles() {
+	let d = gs('candles').sort((a, b) => a.name.localeCompare(b.name)); 
+	let f = ($('search').value || '').toLowerCase(); 
+	$('ctab').innerHTML = d.filter(x => x.name.toLowerCase().includes(f)).map(r => `<tr><td>${r.name}</td><td>${r.type}</td><td>${r.volume}</td><td>${r.coef}</td><td>${r.weight}</td>
+	
+	<td>
+		${
+			r.wick
+				? `${r.wick} x${r.wickQty || 0}`
+				: ''
+		}
+		${
+			r.wick2
+				? ` + ${r.wick2} x${r.wick2Qty || 0}`
+				: ''
+		}
+	</td>
+	<td>
+		${(r.wickQty || 0) + (r.wick2Qty || 0)}
+	</td>
+	<td>
+		${
+			[
+				r.wickLength > 0
+					? `${r.wickLength} cm`
+					: null,
+
+				r.wick2Length > 0
+					? `${r.wick2Length} cm`
+					: null
+			]
+			.filter(Boolean)
+			.join(' + ')
+			|| '-'
+		}
+	</td>
+	<td>
+	
+	<button
+		class="small-btn"
+		onclick="ed('${r.name}')">
+		M
+	</button>
+	
+	<button
+		class="small-btn"
+		onclick="du('${r.name}')">
+		D
+	</button>
+	
+	<button
+		class="small-btn"
+		onclick="rm('${r.name}')">
+		S
+	</button>
+	
+	</td></tr>`).join('')} 
+	
+window.ed = n => {
+
+    let d = gs('candles');
+
+    edit = d.findIndex(
+        x => x.name === n
+    );
+
+    if (edit < 0) return;
+
+    let r = d[edit];
+
+    $('name').value = r.name;
+    $('type').value = r.type;
+    $('vol').value = r.volume;
+    $('coef').value = r.coef;
+    $('wick').value = r.wick;
+    $('wickq').value = r.wickQty;
+    $('wickLength').value = r.wickLength || 0;
+	$('wick2').value = r.wick2 || '';
+	$('wick2q').value = r.wick2Qty || 0;
+	$('wick2Length').value = r.wick2Length || 0;
+
+
+};
+
+		window.du = n => {let d = gs('candles'); let r = structuredClone(d.find(x => x.name === n)); r.name += ' (copie)'; d.push(r); ss('candles', d); renderCandles()}; window.rm = n => {ss('candles', gs('candles').filter(x => x.name !== n)); renderCandles(); refreshLists()}; $('search').onkeyup = renderCandles; 
+		
+		function simple(id, key, title) {let d = gs(key); $(id).innerHTML = `<div class=card><h3>${title}</h3><input id='${key}v'>
+		
+		<button
+			class="action-btn"
+			onclick="addS('${key}')">
+
+			Ajouter
+
+		</button>
+
+		<button
+			class="action-btn"
+			onclick="expData('${key}')">
+
+			Exporter
+
+		</button>
+		
+		<input type=file onchange="impData(event,'${key}',refreshAll)"><table>${d.map((x, i) => `<tr><td>${x}</td><td>
+		
+		<button
+			class="small-btn"
+			onclick="modS('${key}',${i})">
+
+			M
+
+		</button>
+
+		<button
+			class="small-btn"
+			onclick="delS('${key}',${i})">
+
+			S
+
+		</button>
+
+		
+		</td></tr>`).join('')}</table></div>`} 
+		
+		function simpleWicks() {
+
+    let d = gs('wicks');
+
+    $('wicks').innerHTML = `
+        <div class="card">
+
+            <h3>Mèches</h3>
+
+            <input id="wicksName"
+                   placeholder="Nom de la mèche">
+
+            <select id="wicksMode">
+                <option>Unité</option>
+                <option>Centimètre</option>
+            </select>
+
+            <button
+				class="action-btn"
+				onclick="addWick()">
+	
+                Ajouter
+            </button>
+
+            <button
+				class="action-btn"
+				onclick="expData('wicks')">
+			
+                Exporter
+            </button>
+
+            <input type="file"
+                   onchange="impData(event,'wicks',refreshAll)">
+
+            <table>
+
+                ${
+                    d.map((w,i)=>`
+                        <tr>
+                            <td>${w.name}</td>
+                            <td>${w.mode}</td>
+                            <td>
+                                <button
+									class="small-btn"
+									onclick="modWick(${i})">
+	
+                                    M
+                                </button>
+                                <button
+									class="small-btn"
+									onclick="delWick(${i})">
+									
+                                    S
+                                </button>
+                            </td>
+                        </tr>
+                    `).join('')
+                }
+
+            </table>
+
+        </div>
+    `;
+}
+		
+function renderStocks() {
+
+	let data = getStock();
+	
+	if (stockSearch) {
+
+		data = data.filter(
+			s =>
+				(s.product || '')
+					.toLowerCase()
+					.includes(
+						stockSearch.toLowerCase()
+					)
+		);
+
+	}
+
+	if (
+		stockTypeFilter !== 'ALL'
+	) {
+
+		data = data.filter(
+			s =>
+				s.type ===
+				stockTypeFilter
+		);
+
+	}
+
+	if (stockFilter === 'TO_ORDER') {
+
+		data = data.filter(
+			s =>
+				s.mini > 0 &&
+				s.stock <= s.mini
+		);
+
+	}
+
+    let html = `
+        <div class="card">
+
+			<h3>Stocks</h3>
+			
+			<button
+				class="action-btn"
+				onclick="exportStock()">
+				Exporter Stocks
+			</button>
+
+			<input
+				type="file"
+				onchange="importStock(event)">
+			
+			<input
+				id="stockSearchInput"
+				placeholder="Produit..."
+				value="${stockSearch}">
+
+			<button onclick="applyStockFilter()">
+				Rechercher
+			</button>
+
+			<button onclick="clearStockFilter()">
+				Effacer filtres
+			</button>
+
+			<select id="stockTypeFilter">
+
+				<option value="ALL">
+					Toutes les familles
+				</option>
+
+				<option value="Cire">
+					Cires
+				</option>
+
+				<option value="Parfum">
+					Parfums
+				</option>
+
+				<option value="Colorant">
+					Colorants
+				</option>
+
+				<option value="Mèche">
+					Mèches
+				</option>
+
+			</select>
+
+			<br><br>
+
+			<button onclick="stockFilter='ALL';renderStocks();">
+				Tout
+			</button>
+
+			<button onclick="stockFilter='TO_ORDER';renderStocks();">
+				À commander
+			</button>
+
+            <table>
+
+                <tr>
+					<th>Type</th>
+					<th>Produit</th>
+					<th>Stock</th>
+					<th>Mini</th>
+					<th>Unité</th>
+					<th>État</th>
+					<th>Action</th>
+                </tr>
+    `;
+
+	data.forEach(s => {
+
+		let realIndex =
+			getStock().findIndex(
+				x =>
+					x.type === s.type &&
+					x.product === s.product
+			);
+
+		let status = '🟢';
+
+		if (
+			s.mini > 0 &&
+			s.stock <= 0
+		) {
+
+			status = '🔴';
+
+		}
+		else if (
+			s.mini > 0 &&
+			s.stock <= s.mini
+		) {
+
+			status = '🟠';
+
+		}
+
+		html += `
+			<tr>
+				<td>${s.type}</td>
+				<td>${s.product}</td>
+				<td>${Number(s.stock).toFixed(3)}</td>
+				<td>${s.mini}</td>
+				<td>${s.unit}</td>
+				<td>${status}</td>
+				<td>
+
+					<button
+						class="action-btn"
+						onclick="receiveStock(${realIndex})">
+						Réception
+					</button>
+
+					<button
+						class="action-btn"
+						onclick="setMini(${realIndex})">
+						Mini
+					</button>
+
+					<button
+						class="action-btn"
+						onclick="adjustStock(${realIndex})">
+						Ajuster
+					</button>
+
+				</td>
+			</tr>
+		`;
+
+	});
+
+    html += `
+            </table>
+
+        </div>
+    `;
+
+	$('stocks').innerHTML = html;
+
+	let searchInput =
+		document.getElementById(
+			'stockSearchInput'
+		);
+
+	if (searchInput) {
+
+		searchInput.value =
+			stockSearch;
+
+	}
+
+	let typeFilter =
+		document.getElementById(
+			'stockTypeFilter'
+		);
+
+	if (typeFilter) {
+
+		typeFilter.value =
+			stockTypeFilter;
+
+	}
+}
+		
+window.receiveStock = i => {
+
+    let stock = getStock();
+
+    let qty = prompt(
+        'Quantité reçue (' +
+        stock[i].unit +
+        ')',
+        '0'
+    );
+
+    qty = Number(qty);
+
+    if (
+        isNaN(qty) ||
+        qty <= 0
+    ) return;
+
+    stock[i].stock =
+        Number(stock[i].stock || 0)
+        + qty;
+		
+	let comment =
+		prompt(
+			'Commentaire réception',
+			''
+		) || '';
+
+	addMovement(
+		'Réception',
+		stock[i].product,
+		qty,
+		stock[i].unit,
+		comment
+	);
+
+	saveStock(stock);
+
+	refreshAll();
+};
+
+window.adjustStock = i => {
+
+    let stock = getStock();
+
+    let current =
+        Number(stock[i].stock || 0);
+
+    let realStock = prompt(
+        'Stock réel (' +
+        stock[i].unit +
+        ')',
+        current
+    );
+
+    realStock = Number(realStock);
+
+    if (isNaN(realStock)) return;
+
+	let diff =
+		Number(
+			(realStock - current).toFixed(3)
+		);
+
+    stock[i].stock =
+        realStock;
+
+    saveStock(stock);
+
+    let comment =
+		prompt(
+			'Commentaire ajustement',
+			''
+		) || '';
+		
+	addMovement(
+		'Ajustement',
+		stock[i].product,
+		diff,
+		stock[i].unit,
+		comment
+	);
+
+    refreshAll();
+};
+
+function consumeStock(
+    type,
+    product,
+    quantity,
+    movementType = 'Production'
+) {
+
+    let stock =
+        getStock();
+
+    let item =
+        stock.find(
+            s =>
+                s.type === type &&
+                s.product === product
+        );
+
+    if (!item) return;
+
+	item.stock =
+		Number(
+			(
+				Number(item.stock || 0)
+				- Number(quantity || 0)
+			).toFixed(3)
+		);
+
+    saveStock(stock);
+
+	addMovement(
+		movementType,
+		product,
+		-quantity,
+		item.unit,
+		'Lot ' + currentLotNumber
+	);
+
+}
+
+window.setMini = i => {
+
+    let stock = getStock();
+
+    let mini = prompt(
+        'Stock minimum',
+        stock[i].mini || 0
+    );
+
+    mini = Number(mini);
+
+    if (isNaN(mini)) return;
+
+    stock[i].mini = mini;
+
+    saveStock(stock);
+
+    refreshAll();
+};
+
+function renderMovements() {
+
+	let data =
+		getMovements();
+
+	if (movementSearch) {
+
+		data = data.filter(
+			m =>
+				(m.product || '')
+					.toLowerCase()
+					.includes(
+						movementSearch.toLowerCase()
+					)
+		);
+
+	}
+
+	if (
+		movementTypeFilter !==
+		'ALL'
+	) {
+
+		data = data.filter(
+			m =>
+				m.type ===
+				movementTypeFilter
+		);
+
+	}
+
+    let html = `
+        <div class="card">
+
+			<h3>
+				Mouvements de stock
+			</h3>
+
+			<button
+				class="action-btn"
+				onclick="exportMovements()">
+				Exporter Mouvements
+			</button>
+
+			<input
+				type="file"
+				onchange="importMovements(event)">
+
+			<input
+				id="movementSearchInput"
+				placeholder="Produit..."
+				value="${movementSearch}">
+
+			<button
+				class="action-btn"
+				onclick="applyMovementFilter()">
+
+				Rechercher
+
+			</button>
+
+			<button
+				class="action-btn"
+				onclick="clearMovementFilter()">
+
+				Effacer filtres
+
+			</button>
+
+			<select
+				id="movementTypeFilter">
+
+				<option value="ALL">
+					Tous
+				</option>
+
+				<option value="Réception">
+					Réception
+				</option>
+
+				<option value="Production">
+					Production
+				</option>
+
+				<option value="Ajustement">
+					Ajustement
+				</option>
+
+				<option value="Annulation fabrication">
+					Annulation fabrication
+				</option>
+
+			</select>
+
+            <table>
+
+                <tr>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Produit</th>
+                    <th>Quantité</th>
+					<th>Commentaire</th>
+                </tr>
+    `;
+
+    data.forEach(m => {
+
+        html += `
+            <tr>
+
+                <td>${m.date}</td>
+
+                <td>${m.type}</td>
+
+                <td>${m.product}</td>
+
+				<td>
+					${m.quantity > 0 ? '+' : ''}
+					${Number(m.quantity).toLocaleString(
+						'fr-FR',
+						{
+							minimumFractionDigits: 0,
+							maximumFractionDigits: 3
+						}
+					)}
+					${m.unit}
+				</td>
+				
+				<td>
+					${m.comment || ''}
+				</td>
+
+            </tr>
+        `;
+    });
+
+    html += `
+            </table>
+
+        </div>
+    `;
+
+    $('movements').innerHTML =
+        html;
+		
+	let searchInput =
+		document.getElementById(
+			'movementSearchInput'
+		);
+
+	if (searchInput) {
+
+		searchInput.value =
+			movementSearch;
+
+	}
+
+	let typeFilter =
+		document.getElementById(
+			'movementTypeFilter'
+		);
+
+	if (typeFilter) {
+
+		typeFilter.value =
+			movementTypeFilter;
+
+	}
+	
+}
+
+function renderLots() {
+
+	let lots = [...getLots()].reverse();
+	
+	if (lotSearch) {
+
+		lots = lots.filter(l => {
+
+			let search =
+				lotSearch.toLowerCase();
+
+			let foundInLotNumber =
+				(l.number || '')
+					.toLowerCase()
+					.includes(search);
+
+			let foundInItems =
+				(l.items || []).some(
+					item =>
+						(item.reference || '')
+							.toLowerCase()
+							.includes(search)
+				);
+
+			let foundInRecipe =
+
+				(l.recipe?.perfume || '')
+					.toLowerCase()
+					.includes(search)
+
+				||
+
+				(l.recipe?.wax1 || '')
+					.toLowerCase()
+					.includes(search)
+
+				||
+
+				(l.recipe?.wax2 || '')
+					.toLowerCase()
+					.includes(search)
+
+				||
+
+				(l.recipe?.dye || '')
+					.toLowerCase()
+					.includes(search);
+
+			let foundInWicks =
+				Object.keys(
+					l.production?.wicks || {}
+				)
+				.some(
+					k =>
+						k.toLowerCase()
+						 .includes(search)
+				);
+
+			let foundInComment =
+				(l.comment || '')
+					.toLowerCase()
+					.includes(search);
+
+			return (
+				foundInLotNumber ||
+				foundInItems ||
+				foundInRecipe ||
+				foundInWicks ||
+				foundInComment
+			);
+
+		});
+
+	}
+	
+	if (
+		lotTypeFilter !== 'ALL'
+	) {
+
+		lots = lots.filter(
+			l =>
+				l.type ===
+				lotTypeFilter
+		);
+
+	}
+
+    let html = `
+        <div class="card">
+
+			<h3>Historique des lots</h3>
+			
+			<button
+				class="action-btn"
+				onclick="exportLots()">
+				Exporter Lots
+			</button>
+
+			<input
+				type="file"
+				onchange="importLots(event)">
+
+			<input
+				id="lotSearchInput"
+				placeholder="Lot, référence, parfum, cire, mèche ou commentaire..."
+				value="${lotSearch}">
+
+			<button onclick="applyLotSearch()">
+				Rechercher
+			</button>
+			
+			<button onclick="clearLotSearch()">
+				Effacer filtres
+			</button>
+
+			<select
+				id="lotTypeFilter"
+				onchange="
+					lotTypeFilter=this.value;
+					renderLots();
+				">
+
+				<option value="ALL">
+					Tous les types
+				</option>
+
+				<option value="Bougie coulée">
+					Bougie coulée
+				</option>
+
+				<option value="Bougie moulée">
+					Bougie moulée
+				</option>
+
+				<option value="Fondant">
+					Fondant
+				</option>
+
+			</select>
+
+            <table>
+
+                <tr>
+					<th>Lot</th>
+					<th>Date</th>
+					<th>Type</th>
+					<th>Statut</th>
+					<th>Détail</th>
+                </tr>
+    `;
+
+    lots.forEach((l,i) => {
+
+        html += `
+			<tr>
+
+				<td>${l.number}</td>
+
+				<td>${l.date}</td>
+
+				<td>${l.type}</td>
+				
+				<td>${l.status || 'Validé'}</td>
+
+				<td>
+					
+					<button
+						class="small-btn"
+						onclick="cancelLot(${i})">
+
+						Annuler
+
+					</button>
+					
+					<button
+						class="small-btn"
+						onclick="toggleLotDetail(${i})">
+
+						${openedLot === i ? 'Réduire' : 'Développer'}
+
+					</button>
+
+				</td>
+
+			</tr>
+        `;
+		
+		if (openedLot === i) {
+
+			html += `
+				<tr>
+
+					<td colspan="4">
+
+						<b>Commentaire</b><br>
+
+						<textarea
+							id="comment_${i}"
+							rows="4"
+							style="width:100%; margin-top:5px;"
+						>${l.comment || ''}</textarea>
+
+						<br>
+
+						<button
+							onclick="saveLotComment(${i})">
+
+							Enregistrer commentaire
+
+						</button>
+
+						<br><br>
+
+						<b>Recette</b><br>
+
+						Parfum :
+						${l.recipe.perfume || '-'}
+						(${l.recipe.perfumePct}%)
+						<br>
+
+						Cire principale :
+						${l.recipe.wax1}
+						<br>
+
+						Cire secondaire :
+						${l.recipe.wax2 || '-'}
+						(${l.recipe.wax2Pct}%)
+						<br>
+
+						Colorant :
+						${l.recipe.dye || '-'}
+						(${l.recipe.dyePct}%)
+
+						<br><br>
+
+						<b>Matières utilisées</b><br>
+
+						Total cire + parfum :
+						${l.production.totalMix} g
+						<br>
+
+						Total cire :
+						${l.production.totalWax} g
+						<br>
+
+						${l.recipe.wax1} :
+						${l.production.wax1Qty} g
+						<br>
+
+						${
+							l.production.wax2Qty > 0
+							? `${l.recipe.wax2} : ${l.production.wax2Qty} g<br>`
+							: ''
+						}
+
+						${
+							l.production.perfumeQty > 0
+							? `Parfum : ${l.production.perfumeQty} g<br>`
+							: ''
+						}
+
+						${
+							l.production.colorantQty > 0
+							? `Colorant : ${l.production.colorantQty} g<br>`
+							: ''
+						}
+
+						<br>
+
+						<b>Mèches utilisées</b><br>
+
+						${
+							Object.entries(
+								l.production.wicks || {}
+							)
+							.map(
+								([name, qty]) =>
+									`${name} : ${qty}`
+							)
+							.join('<br>')
+						}
+
+						<br><br>
+
+						<b>Références produites</b><br>
+
+						${
+							l.items
+							.map(
+								x =>
+									`${x.reference} x ${x.quantity}`
+							)
+							.join('<br>')
+						}
+
+					</td>
+
+				</tr>
+			`;
+		}
+
+    });
+
+    html += `
+            </table>
+
+        </div>
+    `;
+
+    $('lots').innerHTML = html;
+
+let typeFilter =
+    document.getElementById(
+        'lotTypeFilter'
+    );
+
+if (typeFilter) {
+
+    typeFilter.value =
+        lotTypeFilter;
+
+    typeFilter.addEventListener(
+        'change',
+        function () {
+
+            lotTypeFilter =
+                this.value;
+
+            renderLots();
+
+        }
+    );
+
+}
+	
+}
+
+function renderTools() {
+
+    $('tools').innerHTML = `
+        <div class="card">
+
+            <h3>Outils</h3>
+
+            <h4>Sauvegarde complète</h4>
+
+            <button
+				class="action-btn"
+				onclick="exportApplication()">
+                Exporter application
+            </button>
+
+            <input
+                type="file"
+                onchange="importApplication(event)">
+
+            <hr>
+
+            <h3>Maintenance</h3>
+
+            <button
+				class="action-btn"
+				onclick="resetLots()">
+                RAZ Lots
+            </button>
+
+            <button
+				class="action-btn"
+				onclick="resetMovements()">
+                RAZ Mouvements
+            </button>
+
+            <button
+				class="action-btn"
+				onclick="resetStocks()">
+                RAZ Stocks
+            </button>
+
+            <button
+				class="action-btn"
+				onclick="resetProductionData()">
+                RAZ Complet Production
+            </button>
+			
+			<button
+				class="action-btn"
+				onclick="previewUnusedStocks()">
+				Aperçu nettoyage stocks
+			</button>
+
+            <hr>
+
+            <h3>Statistiques</h3>
+
+            <div id="statsArea"></div>
+
+        </div>
+    `;
+
+    renderStatistics();
+
+}
+
+function renderStatistics() {
+
+    let lots =
+        getLots();
+
+	let totalLots =
+		lots.filter(
+			l =>
+				l.status !== 'Annulé'
+		).length;
+
+	let coulees =
+		lots.filter(
+			l =>
+				l.type === 'Bougie coulée' &&
+				l.status !== 'Annulé'
+		).length;
+
+	let moulees =
+		lots.filter(
+			l =>
+				l.type === 'Bougie moulée' &&
+				l.status !== 'Annulé'
+		).length;
+
+	let fondants =
+		lots.filter(
+			l =>
+				l.type === 'Fondant' &&
+				l.status !== 'Annulé'
+		).length;
+
+    let totalWaxKg = 0;
+
+    let perfumes = {};
+
+    let references = {};
+	
+	let totalCandles = 0;
+	
+	let waxes = {};
+
+	let perfumeQty = {};
+
+    lots.forEach(l => {
+
+        if (l.status === 'Annulé')
+            return;
+			
+		(l.items || []).forEach(item => {
+
+			totalCandles +=
+				Number(
+					item.quantity || 0
+				);
+
+		});
+
+        totalWaxKg +=
+            (
+                Number(
+                    l.production?.totalWax || 0
+                ) / 1000
+            );
+			
+		let wax1 =
+			l.recipe?.wax1;
+
+		if (wax1) {
+
+			waxes[wax1] =
+				(waxes[wax1] || 0)
+				+ Number(
+					l.production?.wax1Qty || 0
+				);
+
+		}
+
+		let wax2 =
+			l.recipe?.wax2;
+
+		if (
+			wax2 &&
+			Number(
+				l.production?.wax2Qty || 0
+			) > 0
+		) {
+
+			waxes[wax2] =
+				(waxes[wax2] || 0)
+				+ Number(
+					l.production?.wax2Qty || 0
+				);
+
+		}
+
+        let perfume =
+            l.recipe?.perfume;
+			
+		if (
+			perfume &&
+			Number(
+				l.production?.perfumeQty || 0
+			) > 0
+		) {
+
+			perfumeQty[perfume] =
+				(perfumeQty[perfume] || 0)
+				+ Number(
+					l.production?.perfumeQty || 0
+				);
+
+		}
+
+        if (perfume) {
+
+            perfumes[perfume] =
+                (perfumes[perfume] || 0)
+                + 1;
+
+        }
+
+        (l.items || []).forEach(i => {
+
+            references[i.reference] =
+                (references[i.reference] || 0)
+                + i.quantity;
+
+        });
+
+    });
+
+    let topPerfumes =
+        Object.entries(perfumes)
+            .sort(
+                (a,b) => b[1] - a[1]
+            )
+            .slice(0,5);
+
+    let topReferences =
+        Object.entries(references)
+            .sort(
+                (a,b) => b[1] - a[1]
+            )
+            .slice(0,5);
+			
+	let topWaxes =
+		Object.entries(waxes)
+			.sort(
+				(a,b) => b[1] - a[1]
+			);
+
+	let topPerfumeQty =
+		Object.entries(perfumeQty)
+			.sort(
+				(a,b) => b[1] - a[1]
+			);
+
+	let html = `
+
+	<div class="grid-3">
+	
+	<div class="result-box">
+		<div class="result-title">Lots produits</div>
+		<div class="result-value">${totalLots}</div>
+	</div>
+
+	<div class="result-box">
+		<div class="result-title">Bougies produites</div>
+		<div class="result-value">${totalCandles}</div>
+	</div>
+
+	<div class="result-box">
+		<div class="result-title">Lots coulés</div>
+		<div class="result-value">${coulees}</div>
+	</div>
+
+	<div class="result-box">
+		<div class="result-title">Lots moulés</div>
+		<div class="result-value">${moulees}</div>
+	</div>
+
+	<div class="result-box">
+		<div class="result-title">Lots fondants</div>
+		<div class="result-value">${fondants}</div>
+	</div>
+
+	<div class="result-box">
+		<div class="result-title">Cire consommée</div>
+		<div class="result-value">${totalWaxKg.toFixed(3)} kg</div>
+	</div>
+	</div>
+
+	<div class="grid-2">
+
+	<div class="result-box">
+		<h4>🧈 Consommation par cire</h4>
+
+		<ul>
+		${topWaxes
+			.map(
+				w =>
+					`<li>${w[0]} : ${(w[1]/1000).toFixed(3)} kg</li>`
+			)
+			.join('')
+		}
+		</ul>
+	</div>
+
+	<div class="result-box">
+		<h4>🌸 Top parfums</h4>
+
+		<ul>
+		${
+			topPerfumes
+				.map(
+					p =>
+						`<li>${p[0]} (${p[1]} lots)</li>`
+				)
+				.join('')
+		}
+		</ul>
+	</div>
+
+	<div class="result-box">
+		<h4>🌺 Consommation par parfum</h4>
+
+		<ul>
+		${topPerfumeQty
+			.map(
+				p =>
+					`<li>${p[0]} : ${p[1].toFixed(1)} ml</li>`
+			)
+			.join('')
+		}
+		</ul>
+	</div>
+
+	<div class="result-box">
+		<h4>🕯️ Top références</h4>
+
+		<ul>
+		${
+			topReferences
+				.map(
+					r =>
+						`<li>${r[0]} (${r[1]})</li>`
+				)
+				.join('')
+		}
+		</ul>
+	</div>
+	
+	</div>
+
+	`;
+
+    document.getElementById(
+        'statsArea'
+    ).innerHTML =
+        html;
+
+}
+
+window.exportApplication = () => {
+
+    let data = {
+
+        candles:
+            gs('candles'),
+
+        waxes:
+            gs('waxes'),
+
+        perfumes:
+            gs('perfumes'),
+
+        dyes:
+            gs('dyes'),
+
+        wicks:
+            gs('wicks'),
+
+        stock:
+            getStock(),
+
+        movements:
+            getMovements(),
+
+        lots:
+            getLots()
+
+    };
+
+    let a =
+        document.createElement('a');
+
+    a.href =
+        'data:application/json,' +
+        encodeURIComponent(
+            JSON.stringify(
+                data,
+                null,
+                2
+            )
+        );
+
+    a.download =
+        'Production_Bougies_Backup.json';
+
+    a.click();
+
+};
+
+window.importApplication = e => {
+
+    let file =
+        e.target.files[0];
+
+    if (!file) return;
+
+    let reader =
+        new FileReader();
+
+    reader.onload = x => {
+
+        let data =
+            JSON.parse(
+                x.target.result
+            );
+
+        localStorage.setItem(
+            'v59_candles',
+            JSON.stringify(
+                data.candles || []
+            )
+        );
+
+        localStorage.setItem(
+            'v59_waxes',
+            JSON.stringify(
+                data.waxes || []
+            )
+        );
+
+        localStorage.setItem(
+            'v59_perfumes',
+            JSON.stringify(
+                data.perfumes || []
+            )
+        );
+
+        localStorage.setItem(
+            'v59_dyes',
+            JSON.stringify(
+                data.dyes || []
+            )
+        );
+
+        localStorage.setItem(
+            'v59_wicks',
+            JSON.stringify(
+                data.wicks || []
+            )
+        );
+
+        localStorage.setItem(
+            'v7_stock',
+            JSON.stringify(
+                data.stock || []
+            )
+        );
+
+        localStorage.setItem(
+            'v7_movements',
+            JSON.stringify(
+                data.movements || []
+            )
+        );
+
+        localStorage.setItem(
+            'v7_lots',
+            JSON.stringify(
+                data.lots || []
+            )
+        );
+
+        refreshAll();
+
+        alert(
+            'Import terminé'
+        );
+
+    };
+
+    reader.readAsText(file);
+
+};
+
+window.toggleLotDetail = i => {
+
+    if (openedLot === i) {
+
+        openedLot = -1;
+
+    } else {
+
+        openedLot = i;
+
+    }
+
+    renderLots();
+
+};
+
+window.saveLotComment = i => {
+
+    let lots =
+        getLots();
+
+    lots[i].comment =
+        document.getElementById(
+            'comment_' + i
+        ).value;
+
+    saveLots(lots);
+
+    alert(
+        'Commentaire enregistré'
+    );
+
+};
+
+window.applyLotSearch = () => {
+
+    let searchBox =
+        document.getElementById(
+            'lotSearchInput'
+        );
+
+    if (!searchBox)
+        return;
+
+    lotSearch =
+        searchBox.value;
+
+    renderLots();
+
+};
+
+window.clearLotSearch = () => {
+
+    lotSearch = '';
+
+    lotTypeFilter = 'ALL';
+
+    renderLots();
+
+};
+
+window.addWick = () => {
+
+    let d = gs('wicks');
+
+    let name =
+        $('wicksName').value.trim();
+
+    if (!name) return;
+
+    d.push({
+        name: name,
+        mode: $('wicksMode').value
+    });
+
+    ss('wicks', d);
+	
+	createStockItem(
+		'Mèche',
+		name,
+		$('wicksMode').value === 'Centimètre'
+			? 'cm'
+			: 'pièce(s)'
+	);
+
+    refreshAll();
+};
+
+window.modWick = i => {
+
+    let d = gs('wicks');
+
+    let newName = prompt(
+        'Nom de la mèche',
+        d[i].name
+    );
+
+    if (!newName) return;
+
+    let newMode = prompt(
+        'Mode (Unité ou Centimètre)',
+        d[i].mode
+    );
+
+    if (
+        newMode !== 'Unité' &&
+        newMode !== 'Centimètre'
+    ) {
+
+        alert(
+            'Le mode doit être Unité ou Centimètre'
+        );
+
+        return;
+    }
+
+	let oldName =
+		d[i].name;
+
+	d[i].name = newName;
+
+	d[i].mode = newMode;
+
+	ss('wicks', d);
+
+	let stock =
+		getStock();
+
+	let stockItem =
+		stock.find(
+			s =>
+				s.type === 'Mèche' &&
+				s.product === oldName
+		);
+
+	if (stockItem) {
+
+		stockItem.product =
+			newName;
+
+		stockItem.unit =
+			newMode === 'Centimètre'
+				? 'cm'
+				: 'pièce(s)';
+
+		saveStock(stock);
+
+	}
+
+	refreshAll();
+};
+
+window.delWick = i => {
+
+    let d = gs('wicks');
+
+    d.splice(i, 1);
+
+    ss('wicks', d);
+
+    refreshAll();
+};
+		
+		window.addS = k => {
+			
+			let d = gs(k); 
+			
+			let v = $(k + 'v').value.trim(); 
+			
+			if (v && !d.includes(v)) {
+
+				d.push(v);
+
+				ss(k, d);
+
+				if (k === 'waxes') {
+
+					createStockItem(
+						'Cire',
+						v,
+						'kg'
+					);
+
+				}
+
+				if (k === 'perfumes') {
+
+					createStockItem(
+						'Parfum',
+						v,
+						'ml'
+					);
+
+				}
+
+				if (k === 'dyes') {
+
+					createStockItem(
+						'Colorant',
+						v,
+						'g'
+					);
+
+				}
+
+				refreshAll();
+
+			}
+
+		}; 
+		
+window.modS = (k, i) => {
+
+    let d = gs(k);
+
+    let n = prompt(
+        'Modifier',
+        d[i]
+    );
+
+    if (n) {
+
+        d[i] = n;
+
+        ss(k, d);
+
+        refreshAll();
+    }
+};
+		
+window.delS = (k, i) => {
+
+    let d = gs(k);
+
+    d.splice(i, 1);
+
+    ss(k, d);
+
+    refreshAll();
+};
+    
+function refreshAll() {
+    simple('waxes', 'waxes', 'Cires');
+    simple('perfumes', 'perfumes', 'Parfums');
+    simple('dyes', 'dyes', 'Colorants');
+    simpleWicks();
+    renderStocks();
+	renderMovements();
+	renderLots();
+	renderTools();
+    renderCandles();
+    refreshLists();
+}
+        
+function refreshLists() {
+	
+	let currentPerf = $('perf').value;
+	let currentWax1 = $('wax1').value;
+	let currentWax2 = $('wax2').value;
+	let currentDye = $('dye').value;
+	
+	let wickOptions =
+		'<option value="">Sélectionner une mèche</option>' +
+		gs('wicks')
+			.map(
+				x => `<option>${x.name}</option>`
+			)
+			.join('');
+
+	$('wick').innerHTML =
+		wickOptions;
+
+	$('wick2').innerHTML =
+		wickOptions;
+
+	let mk = (id, a, empty = '') => {$(id).innerHTML = `<option>${empty}</option>` + a.sort().map(x => `<option>${x}</option>`).join('')}; 
+	
+	mk('perf', gs('perfumes'), ''); 
+	mk('wax1', gs('waxes'), ''); 
+	mk('wax2', gs('waxes'), ''); 
+	
+	$('dye').innerHTML = 
+		'<option>Aucun</option>' + 
+		gs('dyes')
+			.sort()
+			.map(x => `<option>${x}</option>`)
+			.join(''); 
+			
+	$('perf').value = currentPerf;
+	$('wax1').value = currentWax1;
+	$('wax2').value = currentWax2;
+	$('dye').value = currentDye;		
+	
+	document.querySelectorAll('.rsel').forEach(s => {let cur = s.value; let refs = gs('candles').filter(r => r.type === $('ptype').value).sort((a, b) => a.name.localeCompare(b.name)); s.innerHTML = '<option></option>' + refs.map(r => `<option value="${r.name}">${r.name}</option>`).join(''); s.value = cur;})} $('ptype').onchange = refreshLists; function addLine() {let tr = document.createElement('tr'); tr.innerHTML = '<td><select class=rsel></select></td><td><input class=qty type=number value=1></td><td><button>X</button></td>'; tr.querySelector('button').onclick = () => tr.remove(); $('lines').appendChild(tr); refreshLists()} function clearLot() {$('lines').innerHTML = ''; $('result').innerHTML = ''; addLine()} 
+	
+	function calcLot() {
+	
+		if (!$('wax1').value) {
+			alert('Sélectionner une cire principale'); 
+			return;
+		} 
+		
+		if (
+			!$('dye').value ||
+			$('dye').value === 'Aucun'
+		) {
+
+			$('dyePct').value = 0;
+
+		}
+		
+		let refs = gs('candles'), 
+			tot = 0, 
+			wicks = {}, 
+			prep = '<table><tr><th>Référence</th><th>Qté</th><th>Poids cible</th><th>Mèche</th><th>Total</th></tr>'; document.querySelectorAll('#lines tr').forEach((tr, i) => {let n = tr.querySelector('.rsel').value; let r = refs.find(x => x.name === n); if (r) {let q = +tr.querySelector('.qty').value || 0; let t = q * r.weight; tot += t; 
+			
+			prep += `
+			<tr>
+				<td>${r.name}</td>
+				<td>${q}</td>
+				<td>${r.weight}g</td>
+				<td>
+				${
+					r.wick
+						? `${r.wick} x${r.wickQty}`
+						: ''
+				}
+				${
+					r.wick2
+						? ` + ${r.wick2} x${r.wick2Qty}`
+						: ''
+				}
+				</td>
+				<td>${t}g</td>
+			</tr>`; 
+	
+	if (r.wick) {
+
+    let wickDef =
+        gs('wicks').find(
+            w => w.name === r.wick
+        );
+
+    if (
+        wickDef &&
+        wickDef.mode === 'Centimètre'
+    ) {
+
+        wicks[r.wick] =
+            (wicks[r.wick] || 0)
+            + ((r.wickLength || 0) * q);
+
+    } else {
+
+        wicks[r.wick] =
+            (wicks[r.wick] || 0)
+            + (r.wickQty * q);
+
+    }
+	}
+	
+	if (r.wick2) {
+
+    let wickDef =
+        gs('wicks').find(
+            w => w.name === r.wick2
+        );
+
+    if (
+        wickDef &&
+        wickDef.mode === 'Centimètre'
+    ) {
+
+        wicks[r.wick2] =
+            (wicks[r.wick2] || 0)
+            + (
+                (r.wick2Length || 0)
+                * q
+            );
+
+    } else {
+
+        wicks[r.wick2] =
+            (wicks[r.wick2] || 0)
+            + (
+                r.wick2Qty * q
+            );
+
+    }
+
+}
+
+		} }); prep += `<tr><th colspan=4>TOTAL</th><th>${Math.round(tot)}g</th></tr></table>`; let perfume = $('perf').value ? tot * (+$('perfPct').value / 100) : 0; let wax = tot - perfume; let p2 = $('wax2').value ? (+$('wax2Pct').value || 0) : 0; let p1 = 100 - p2; let txt = prep + `<h3>Matières</h3><p>Poids total cire + parfum : ${Math.round(tot)} g</p><p>Poids total cire : ${Math.round(wax)} g</p><p>${$('wax1').value} (${p1}%) : ${Math.round(wax * p1 / 100)} g</p>`; if (p2 > 0) txt += `<p>${$('wax2').value} (${p2}%) : ${Math.round(wax * p2 / 100)} g</p>`; if (perfume > 0) txt += `<p>Parfum ${$('perf').value} : ${perfume.toFixed(1)} g</p>`; 
+		
+			let color = 0;
+
+			if (
+				$('dye').value &&
+				$('dye').value !== 'Aucun'
+			) {
+
+				color =
+					tot * (
+						Number(
+							$('dyePct').value || 0
+						) / 100
+					);
+
+			}
+				
+			if (color > 0) txt += `<p>Colorant ${$('dye').value} : ${color.toFixed(1)} g</p>`; txt += '<h3>Résumé mèches</h3><ul>'; 
+		
+Object.keys(wicks).forEach(k => {
+
+    let wickDef =
+        gs('wicks').find(
+            w => w.name === k
+        );
+
+    let unit =
+        wickDef &&
+        wickDef.mode === 'Centimètre'
+            ? ' cm'
+            : ' unités';
+
+    txt += `<li>${k} : ${wicks[k]}${unit}</li>`;
+
+});
+		
+txt += '</ul><h3>Tableau de coulage</h3><table><tr><th>Référence</th><th>Qté</th><th>Poids cible</th><th>Type de mèche</th><th>Nb mèches</th><th>Longueur</th></tr>';
+
+document.querySelectorAll('#lines tr').forEach(tr => {
+
+    let n = tr.querySelector('.rsel').value;
+    let r = refs.find(x => x.name === n);
+
+    if (r) {
+
+        txt += `<tr>
+            <td>${r.name}</td>
+            <td>${tr.querySelector('.qty').value}</td>
+            <td>${r.weight} g</td>
+            <td>
+				${
+					[r.wick, r.wick2]
+						.filter(Boolean)
+						.join(' + ')
+						|| '-'
+				}
+			</td>
+            <td>
+				${
+					(r.wickQty || 0)
+					+
+					(r.wick2Qty || 0)
+				}
+			</td>
+            <td>
+				${
+					[
+						r.wickLength > 0
+							? r.wickLength + ' cm'
+							: null,
+
+						r.wick2Length > 0
+							? r.wick2Length + ' cm'
+							: null
+					]
+					.filter(Boolean)
+					.join(' + ')
+					|| '-'
+				}
+			</td>
+        </tr>`;
+    }
+
+});
+
+txt += '</table>';
+
+$('result').innerHTML = txt
+}
+
+$('dye').addEventListener(
+    'change',
+    function () {
+
+        if (
+            this.value === 'Aucun' ||
+            this.value === ''
+        ) {
+
+            $('dyePct').value = 0;
+
+        }
+        else if (
+            Number($('dyePct').value) === 0
+        ) {
+
+            $('dyePct').value = 0.2;
+
+        }
+
+    }
+);
+
+window.importStock = e => {
+
+    let file =
+        e.target.files[0];
+
+    if (!file) return;
+
+    let reader =
+        new FileReader();
+
+    reader.onload = x => {
+
+        saveStock(
+            JSON.parse(
+                x.target.result
+            )
+        );
+
+        refreshAll();
+
+    };
+
+    reader.readAsText(file);
+
+};
+
+window.exportMovements = () => {
+
+    let a =
+        document.createElement('a');
+
+    a.href =
+        'data:application/json,' +
+        encodeURIComponent(
+            JSON.stringify(
+                getMovements(),
+                null,
+                2
+            )
+        );
+
+    a.download =
+        'Mouvements.json';
+
+    a.click();
+
+};
+
+window.exportStock = () => {
+
+    let a =
+        document.createElement('a');
+
+    a.href =
+        'data:application/json,' +
+        encodeURIComponent(
+            JSON.stringify(
+                getStock(),
+                null,
+                2
+            )
+        );
+
+    a.download =
+        'Stocks.json';
+
+    a.click();
+
+};
+
+window.importMovements = e => {
+
+    let file =
+        e.target.files[0];
+
+    if (!file) return;
+
+    let reader =
+        new FileReader();
+
+    reader.onload = x => {
+
+        saveMovements(
+            JSON.parse(
+                x.target.result
+            )
+        );
+
+        refreshAll();
+
+    };
+
+    reader.readAsText(file);
+
+};
+
+window.exportLots = () => {
+
+    let a =
+        document.createElement('a');
+
+    a.href =
+        'data:application/json,' +
+        encodeURIComponent(
+            JSON.stringify(
+                getLots(),
+                null,
+                2
+            )
+        );
+
+    a.download =
+        'Lots.json';
+
+    a.click();
+
+};
+
+window.importLots = e => {
+
+    let file =
+        e.target.files[0];
+
+    if (!file) return;
+
+    let reader =
+        new FileReader();
+
+    reader.onload = x => {
+
+        saveLots(
+            JSON.parse(
+                x.target.result
+            )
+        );
+
+        refreshAll();
+
+    };
+
+    reader.readAsText(file);
+
+};
+
+window.resetLots = () => {
+
+    if (
+        !confirm(
+            'Supprimer tous les lots ?'
+        )
+    ) return;
+
+    saveLots([]);
+
+    refreshAll();
+
+};
+
+window.resetMovements = () => {
+
+    if (
+        !confirm(
+            'Supprimer tous les mouvements ?'
+        )
+    ) return;
+
+    saveMovements([]);
+
+    refreshAll();
+
+};
+
+window.resetStocks = () => {
+
+    if (
+        !confirm(
+            'Remettre tous les stocks à zéro ?'
+        )
+    ) return;
+
+    let stock =
+        getStock();
+
+    stock.forEach(s => {
+
+        s.stock = 0;
+
+    });
+
+    saveStock(stock);
+
+    refreshAll();
+
+};
+
+window.resetProductionData = () => {
+
+    if (
+        !confirm(
+            'Supprimer lots, mouvements et remettre les stocks à zéro ?'
+        )
+    ) return;
+
+    saveLots([]);
+
+    saveMovements([]);
+
+    let stock =
+        getStock();
+
+    stock.forEach(s => {
+
+        s.stock = 0;
+
+        s.mini = 0;
+
+    });
+
+    saveStock(stock);
+
+    refreshAll();
+
+};
+
+window.previewUnusedStocks = () => {
+
+    let stock = getStock();
+
+    let candidates = stock.filter(s => {
+
+        if (
+            s.stock !== 0 ||
+            s.mini !== 0
+        ) {
+            return false;
+        }
+
+        if (
+            s.type === 'Cire'
+        ) {
+
+            return !gs('waxes')
+                .includes(
+                    s.product
+                );
+
+        }
+
+        if (
+            s.type === 'Parfum'
+        ) {
+
+            return !gs('perfumes')
+                .includes(
+                    s.product
+                );
+
+        }
+
+        if (
+            s.type === 'Colorant'
+        ) {
+
+            return !gs('dyes')
+                .includes(
+                    s.product
+                );
+
+        }
+
+        if (
+            s.type === 'Mèche'
+        ) {
+
+            return !gs('wicks')
+                .some(
+                    w =>
+                        w.name ===
+                        s.product
+                );
+
+        }
+
+        return false;
+
+    });
+
+    if (
+        candidates.length === 0
+    ) {
+
+        alert(
+            'Aucune ligne de stock à nettoyer.'
+        );
+
+        return;
+
+    }
+
+    let message =
+        'Les lignes suivantes seront supprimées :\n\n';
+
+    candidates.forEach(s => {
+
+        message +=
+            '- '
+            + s.type
+            + ' : '
+            + s.product
+            + '\n';
+
+    });
+
+    message +=
+        '\nContinuer ?';
+
+    if (
+        confirm(message)
+    ) {
+
+        cleanUnusedStocks();
+
+    }
+
+};
+
+window.cleanUnusedStocks = () => {
+
+    if (
+        !confirm(
+            'Supprimer les lignes de stock inutilisées ?'
+        )
+    ) return;
+
+    let stock =
+        getStock();
+
+    stock = stock.filter(s => {
+
+        if (
+            s.stock !== 0 ||
+            s.mini !== 0
+        ) {
+            return true;
+        }
+
+        if (
+            s.type === 'Cire'
+        ) {
+
+            return gs('waxes')
+                .includes(
+                    s.product
+                );
+
+        }
+
+        if (
+            s.type === 'Parfum'
+        ) {
+
+            return gs('perfumes')
+                .includes(
+                    s.product
+                );
+
+        }
+
+        if (
+            s.type === 'Colorant'
+        ) {
+
+            return gs('dyes')
+                .includes(
+                    s.product
+                );
+
+        }
+
+        if (
+            s.type === 'Mèche'
+        ) {
+
+            return gs('wicks')
+                .some(
+                    w =>
+                        w.name ===
+                        s.product
+                );
+
+        }
+
+        return true;
+
+    });
+
+    saveStock(stock);
+
+    refreshAll();
+
+};
+
+refreshAll();
+addLine();
+p();
+		
+</script>
+
+<script>
+
+if ('serviceWorker' in navigator) {
+
+    window.addEventListener(
+        'load',
+        () => {
+
+            navigator.serviceWorker
+                .register('./service-worker.js');
+
+        }
+    );
+
+}
+
+</script>
+
+</body>
+
+</html>
