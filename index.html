@@ -156,6 +156,22 @@
 		gap:15px;
 
 	}
+	
+	.production-grid{
+
+		display:grid;
+
+		grid-template-columns:
+			repeat(
+				auto-fit,
+				minmax(320px,1fr)
+			);
+
+		gap:15px;
+
+		margin-bottom:20px;
+
+	}
 
 	@media(max-width:900px){
 
@@ -179,6 +195,14 @@
 		padding:15px;
 
 		margin-bottom:10px;
+
+	}
+	
+	.production-open{
+
+		border:2px solid #2563eb;
+
+		box-shadow:0 0 0 3px rgba(37,99,235,0.15);
 
 	}
 
@@ -507,7 +531,7 @@
 			<button
 				class='primary-btn'
 				onclick='validateLot()'>
-				Valider fabrication
+				▶ Lancer production
 			</button>
 			
         </div>
@@ -538,6 +562,8 @@ let movementTypeFilter = 'ALL';
 let openedLot = -1;
 
 let edit = -1;
+
+let openedProduction = null;
 
 function gs(k) {
 	return JSON.parse(
@@ -876,7 +902,14 @@ window.validateLot = () => {
 		type:
 			$('ptype').value,
 			
-		status: 'Validé',
+		status: 'En cours',
+
+		startedDate:
+			new Date()
+				.toLocaleString('fr-FR'),
+
+		completedDate:
+			null,
 			
 		comment: '',
 
@@ -2048,69 +2081,342 @@ function renderLots() {
 
 	}
 
-    let html = `
-        <div class="card">
+    let inProgress =
+		lots.filter(
+			l =>
+				l.status === 'En cours'
+		);
 
-			<h3>Historique des lots</h3>
+	let html = `
+	 <div class="card">
+	 <h3>
+	 🏭 Productions en cours
+	 (${inProgress.length})
+	 </h3>
+	`;
+	
+	html += `
+	<div class="production-grid">
+	`;
+	
+	inProgress.forEach((l,i) => {
+
+		html += `
+
+		<div class="result-box ${
+			openedProduction === l.number
+				? 'production-open'
+				: ''
+		}">
+
+		<div class="result-title">
+
+		🟡 ${l.number}
+
+		</div>
+
+		<div>
+
+		<b>
+
+		${
+			l.items
+				.map(
+					x =>
+						`${x.reference} x ${x.quantity}`
+				)
+				.join(', ')
+		}
+
+		</b>
+
+		</div>
+
+		<br>
+
+		<div>
+
+		${l.recipe.perfume || 'Sans parfum'}
+
+		</div>
+
+		<br>
+
+		<div>
+
+		${l.startedDate || l.date}
+
+		</div>
+
+		<br>
+
+		<button
+		class="small-btn"
+		onclick="completeLot('${l.number}')">
+
+		✅
+
+		</button>
+
+		<button
+		class="small-btn"
+		onclick="cancelLot(${lots.indexOf(l)})">
+
+		❌
+
+		</button>
+
+		<button
+		class="small-btn"
+		onclick="toggleProductionDetail('${l.number}')">
+
+		${openedProduction === l.number
+		 ? '🔼'
+		 : '🔎'}
+
+		</button>
+		
+		${
+			openedProduction === l.number
+			?
+			`
+			<b>Dates</b>
+
+			<br>
+
+			Créé :
+			${l.date}
+
+			<br>
+
+			Début :
+			${l.startedDate || '-'}
+
+			<br>
+
+			${
+				l.completedDate
+				?
+				`Fin : ${l.completedDate}<br>`
+				:
+				''
+			}
+
+			<br>
 			
+			<hr>
+			
+			<b>Commentaire</b>
+
+			<br>
+
+			${l.comment || '-'}
+
+			<br><br>
+
+			<b>Recette</b><br>
+
+			Parfum :
+			${l.recipe.perfume || '-'}
+			(${l.recipe.perfumePct}%)
+
+			<br>
+
+			Cire principale :
+			${l.recipe.wax1}
+
+			<br>
+
+			Cire secondaire :
+			${l.recipe.wax2 || '-'}
+			(${l.recipe.wax2Pct}%)
+
+			<br>
+
+			Colorant :
+			${l.recipe.dye || '-'}
+			(${l.recipe.dyePct}%)
+
+			<br><br>
+
+			<b>Matières</b><br>
+
+			Total cire + parfum :
+			${l.production.totalMix} g
+
+			<br>
+
+			Total cire :
+			${l.production.totalWax} g
+
+			<br>
+
+			${l.recipe.wax1} :
+			${l.production.wax1Qty} g
+
+			<br>
+
+			${
+				l.production.perfumeQty > 0
+				? `Parfum : ${l.production.perfumeQty} g`
+				: ''
+			}
+
+			<br><br>
+
+			<b>Commentaire</b>
+
+			<br>
+
+			<textarea
+			 id="production_comment_${l.number}"
+			 rows="3"
+			 style="width:100%;margin-top:5px;"
+			>${l.comment || ''}</textarea>
+
+			<br>
+
 			<button
-				class="action-btn"
-				onclick="exportLots()">
-				Exporter Lots
+			 class="small-btn"
+			 onclick="saveProductionComment('${l.number}')">
+
+			 Enregistrer commentaire
+
 			</button>
 
-			<input
-				type="file"
-				onchange="importLots(event)">
+			<br><br>
 
-			<input
-				id="lotSearchInput"
-				placeholder="Lot, référence, parfum, cire, mèche ou commentaire..."
-				value="${lotSearch}">
+			<b>Références</b><br>
 
-			<button onclick="applyLotSearch()">
-				Rechercher
-			</button>
+			${
+				l.items
+					.map(x => {
+
+						let ref =
+							gs('candles').find(
+								r =>
+									r.name ===
+									x.reference
+							);
+
+						return `
+						 ${x.reference}
+						 x ${x.quantity}
+						 <br>
+						 Poids cible :
+						 ${ref?.weight || '?'} g
+						 <br>
+						 Poids total :
+						 ${(ref?.weight || 0) * x.quantity} g
+						 <br><br>
+						 `;
+
+					})
+					.join('')
+			}
 			
-			<button onclick="clearLotSearch()">
-				Effacer filtres
-			</button>
+			<br>
 
-			<select
-				id="lotTypeFilter"
-				onchange="
-					lotTypeFilter=this.value;
-					renderLots();
-				">
+			<b>Mèches</b>
 
-				<option value="ALL">
-					Tous les types
-				</option>
+			<br>
 
-				<option value="Bougie coulée">
-					Bougie coulée
-				</option>
+			${
+			 Object.entries(
+			 l.production.wicks || {}
+			 )
+			 .map(
+			 ([name, qty]) =>
+			 `${name} : ${qty}`
+			 )
+			 .join('<br>')
+			}
 
-				<option value="Bougie moulée">
-					Bougie moulée
-				</option>
+			`
+			:
+			''
+		}
 
-				<option value="Fondant">
-					Fondant
-				</option>
+		</div>
 
-			</select>
+		`;
 
-            <table>
+	});
+	
+	html += `
+	</div>
+	`;
 
-                <tr>
-					<th>Lot</th>
-					<th>Date</th>
-					<th>Type</th>
-					<th>Statut</th>
-					<th>Détail</th>
-                </tr>
-    `;
+	html += `
+
+	<button
+	 class="action-btn"
+	 onclick="exportLots()">
+	 Exporter Lots
+	</button>
+
+	<input
+	 type="file"
+	 onchange="importLots(event)">
+
+	<input
+	 id="lotSearchInput"
+	 placeholder="Lot, référence, parfum, cire, mèche ou commentaire..."
+	 value="${lotSearch}">
+
+	<button onclick="applyLotSearch()">
+	 Rechercher
+	</button>
+
+	<button onclick="clearLotSearch()">
+	 Effacer filtres
+	</button>
+
+	<select
+	 id="lotTypeFilter"
+	 onchange="
+	 lotTypeFilter=this.value;
+	 renderLots();
+	 ">
+	 <option value="ALL">
+	 Tous les types
+	 </option>
+
+	 <option value="Bougie coulée">
+	 Bougie coulée
+	 </option>
+
+	 <option value="Bougie moulée">
+	 Bougie moulée
+	 </option>
+
+	 <option value="Fondant">
+	 Fondant
+	 </option>
+
+	</select>
+
+	`;
+
+	html += `
+
+	<div class="card">
+
+			<h3>
+			📚 Historique
+			</h3>
+
+			<table>
+
+			<tr>
+			<th>Lot</th>
+			<th>Date</th>
+			<th>Type</th>
+			<th>Statut</th>
+			<th>Détail</th>
+			</tr>
+
+			`;
 
     lots.forEach((l,i) => {
 
@@ -2123,25 +2429,53 @@ function renderLots() {
 
 				<td>${l.type}</td>
 				
-				<td>${l.status || 'Validé'}</td>
+				<td>
+
+				${
+					l.status === 'En cours'
+						? '🟡 En cours'
+						: l.status === 'Annulé'
+							? '🔴 Annulé'
+							: '🟢 Terminé'
+				}
+
+				</td>
 
 				<td>
-					
+
+				${
+					l.status === 'En cours'
+					?
+					`
 					<button
-						class="small-btn"
-						onclick="cancelLot(${i})">
-
-						Annuler
-
+					class="small-btn"
+					onclick="completeLot('${l.number}')"
+					✅ Terminer
 					</button>
-					
+					`
+					:
+					''
+				}
+
+				${
+					l.status === 'En cours'
+					?
+					`
 					<button
-						class="small-btn"
-						onclick="toggleLotDetail(${i})">
-
-						${openedLot === i ? 'Réduire' : 'Développer'}
-
+					class="small-btn"
+					onclick="cancelLot(${i})">
+					Annuler
 					</button>
+					`
+					:
+					''
+				}
+
+				<button
+				class="small-btn"
+				onclick="toggleLotDetail(${i})">
+				${openedLot === i ? 'Réduire' : 'Développer'}
+				</button>
 
 				</td>
 
@@ -2155,6 +2489,19 @@ function renderLots() {
 
 					<td colspan="4">
 
+						<b>Dates</b><br>
+						Créé :
+						${l.date}
+						<br>
+
+						Début production :
+						${l.startedDate || '-'}
+						<br>
+
+						Fin production :
+						${l.completedDate || '-'}
+						<br><br>
+						
 						<b>Commentaire</b><br>
 
 						<textarea
@@ -2249,10 +2596,22 @@ function renderLots() {
 
 						${
 							l.items
-							.map(
-								x =>
-									`${x.reference} x ${x.quantity}`
-							)
+							 .map(x => {
+
+								let ref =
+									gs('candles').find(
+										r =>
+											r.name === x.reference
+									);
+
+								return `
+									${x.reference}
+									x ${x.quantity}
+									- Poids cible :
+									${ref?.weight || '?'} g
+								`;
+
+							 })
 							.join('<br>')
 						}
 
@@ -2810,6 +3169,80 @@ window.saveLotComment = i => {
     alert(
         'Commentaire enregistré'
     );
+
+};
+
+window.saveProductionComment = lotNumber => {
+
+    let lots =
+        getLots();
+
+    let realIndex =
+        lots.findIndex(
+            x =>
+                x.number === lotNumber
+        );
+
+    if (realIndex < 0)
+        return;
+
+    lots[realIndex].comment =
+        document.getElementById(
+            'production_comment_' + lotNumber
+        ).value;
+
+    saveLots(lots);
+
+    alert(
+        'Commentaire enregistré'
+    );
+
+};
+
+window.completeLot = lotNumber => {
+
+    let lots =
+        getLots();
+
+    let realIndex =
+        lots.findIndex(
+            x =>
+                x.number === lotNumber
+        );
+
+    if (realIndex < 0)
+        return;
+
+    lots[realIndex].status =
+        'Terminé';
+
+    lots[realIndex].completedDate =
+        new Date()
+            .toLocaleString('fr-FR');
+
+    saveLots(lots);
+
+    renderLots();
+
+};
+
+window.toggleProductionDetail = lotNumber => {
+
+    if (
+        openedProduction === lotNumber
+    ) {
+
+        openedProduction =
+            null;
+
+    } else {
+
+        openedProduction =
+            lotNumber;
+
+    }
+
+    renderLots();
 
 };
 
@@ -3727,7 +4160,10 @@ p();
 
 <script>
 
-if ('serviceWorker' in navigator) {
+if (
+    location.protocol !== 'file:' &&
+    'serviceWorker' in navigator
+) {
 
     window.addEventListener(
         'load',
@@ -3740,6 +4176,7 @@ if ('serviceWorker' in navigator) {
     );
 
 }
+
 
 </script>
 
