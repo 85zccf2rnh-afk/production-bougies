@@ -2781,10 +2781,26 @@ window.toggleLotDetail = i => {
 
 window.saveLotComment = i => {
 
+    let displayLots =
+        [...getLots()].reverse();
+
+    let displayedLot =
+        displayLots[i];
+
     let lots =
         getLots();
 
-    lots[i].comment =
+    let realIndex =
+        lots.findIndex(
+            x =>
+                x.number ===
+                displayedLot.number
+        );
+
+    if (realIndex < 0)
+        return;
+
+    lots[realIndex].comment =
         document.getElementById(
             'comment_' + i
         ).value;
@@ -2978,19 +2994,51 @@ window.modS = (k, i) => {
 
     let d = gs(k);
 
+    let oldName =
+        d[i];
+
     let n = prompt(
         'Modifier',
         d[i]
     );
 
-    if (n) {
+    if (!n)
+        return;
 
-        d[i] = n;
+    d[i] = n;
 
-        ss(k, d);
+    ss(k, d);
 
-        refreshAll();
+    let stock =
+        getStock();
+
+    let stockType =
+        k === 'waxes'
+            ? 'Cire'
+            : k === 'perfumes'
+                ? 'Parfum'
+                : k === 'dyes'
+                    ? 'Colorant'
+                    : '';
+
+    let stockItem =
+        stock.find(
+            s =>
+                s.type === stockType &&
+                s.product === oldName
+        );
+
+    if (stockItem) {
+
+        stockItem.product =
+            n;
+
+        saveStock(stock);
+
     }
+
+    refreshAll();
+
 };
 		
 window.delS = (k, i) => {
